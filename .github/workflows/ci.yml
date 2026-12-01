@@ -1,0 +1,29 @@
+name: MoonBit CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon version --all
+      - run: moon update
+      - run: moon fmt --check
+      - run: moon check --target native --deny-warn
+      - run: moon build --target native --release --deny-warn
+      - run: moon test --target native --release --deny-warn
+      - name: Check generated interfaces
+        run: |
+          moon info --target native
+          git diff --exit-code

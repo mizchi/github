@@ -1,13 +1,23 @@
-// Integration test using httpbin.org.
-// Cannot use mock server due to TCC 5MB limit (moonbitlang/async#328):
-// @http.Server + @http.Client in same binary exceeds the limit.
-
 ///|
 #cfg(target="native")
-async test "get_json fetches real endpoint" {
-  let (response, body) = @http.get("https://httpbin.org/get")
-  assert_eq(response.code, 200)
-  let json = body.json()
-  guard json is Json::Object(obj) else { fail("expected object") }
-  assert_true(obj.contains("headers"))
+async test "get_json parses response from the configured base URL" {
+  @async.with_task_group() <| group => {
+    let server = @http.Server(@socket.Addr::parse("127.0.0.1:0"))
+    group.spawn_bg(no_wait=true) <| () => {
+      server.run_forever() <| ((request, _body, conn) => {
+        assert_eq(request.path, "/repos/example/project")
+        conn.send_response(200, "OK", extra_headers={
+          "Content-Type": "application/json",
+        })
+        conn.write("{\"name\":\"project\"}")
+      })
+    }
+    let client = @client.GitHubClient::new(
+      "",
+      base_url="http://127.0.0.1:\{server.addr.port()}",
+    )
+    defer client.close()
+    let response = client.get_json("/repos/example/project")
+    json_inspect(response, content={ "name": "project" })
+  }
 }

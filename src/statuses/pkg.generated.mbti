@@ -12,25 +12,27 @@ pub async fn create(@client.GitHubClient, String, String, String, String, target
 
 pub async fn get_combined(@client.GitHubClient, String, String, String) -> CombinedStatus
 
-pub async fn list(@client.GitHubClient, String, String, String, per_page? : Int) -> Array[Status]
+pub async fn list(@client.GitHubClient, String, String, String, per_page? : Int32) -> Array[Status]
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct CombinedStatus {
   state : String
-  total_count : Int
+  total_count : Int32
   statuses : Array[Status]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for CombinedStatus
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Status {
   id : Double
   state : String
   target_url : String?
   description : String?
   context : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Status
 
 // Type aliases

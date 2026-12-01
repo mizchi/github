@@ -21,32 +21,36 @@ pub async fn get_tree(@client.GitHubClient, String, String, String, recursive? :
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Commit {
   sha : String
   message : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Commit
 
+#derive(Eq, @debug.Debug)
 pub struct Ref {
   ref_ : String
   object_sha : String
   object_type : String
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for Ref
-pub impl ToJson for Ref
 pub impl @json.FromJson for Ref
+pub impl @json.ToJson for Ref
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Tree {
   sha : String
   tree : Array[TreeEntry]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Tree
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct TreeEntry {
   path : String
   mode : String
   sha : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for TreeEntry
 
 // Type aliases

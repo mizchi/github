@@ -5,7 +5,6 @@ import {
   "mizchi/github/actions",
   "mizchi/github/search",
   "mizchi/github/checks",
-  "moonbitlang/async",
   "moonbitlang/core/env",
 }
 

@@ -8,56 +8,62 @@ import {
 }
 
 // Values
-pub async fn code(@client.GitHubClient, String, sort? : String, order? : String, per_page? : Int) -> CodeSearchResponse
+pub async fn code(@client.GitHubClient, String, sort? : String, order? : String, per_page? : Int32) -> CodeSearchResponse
 
-pub async fn issues(@client.GitHubClient, String, sort? : String, order? : String, per_page? : Int) -> IssueSearchResponse
+pub async fn issues(@client.GitHubClient, String, sort? : String, order? : String, per_page? : Int32) -> IssueSearchResponse
 
-pub async fn repos(@client.GitHubClient, String, sort? : String, order? : String, per_page? : Int) -> RepoSearchResponse
+pub async fn repos(@client.GitHubClient, String, sort? : String, order? : String, per_page? : Int32) -> RepoSearchResponse
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct CodeSearchItem {
   name : String
   path : String
   html_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for CodeSearchItem
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct CodeSearchResponse {
-  total_count : Int
+  total_count : Int32
   incomplete_results : Bool
   items : Array[CodeSearchItem]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for CodeSearchResponse
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct IssueSearchItem {
-  number : Int
+  number : Int32
   title : String
   state : String
   html_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for IssueSearchItem
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct IssueSearchResponse {
-  total_count : Int
+  total_count : Int32
   incomplete_results : Bool
   items : Array[IssueSearchItem]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for IssueSearchResponse
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct RepoSearchItem {
   full_name : String
   html_url : String
-  stargazers_count : Int
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+  stargazers_count : Int32
+}
 pub impl Show for RepoSearchItem
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct RepoSearchResponse {
-  total_count : Int
+  total_count : Int32
   incomplete_results : Bool
   items : Array[RepoSearchItem]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for RepoSearchResponse
 
 // Type aliases

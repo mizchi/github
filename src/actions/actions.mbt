@@ -6,7 +6,7 @@ pub async fn list_workflow_runs(
   repo : String,
   branch? : String,
   created? : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> ListWorkflowRunsResponse {
   let pp = per_page.unwrap_or(30)
   let mut path = "/repos/\{owner}/\{repo}/actions/runs?per_page=\{pp}"

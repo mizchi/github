@@ -20,44 +20,49 @@ pub async fn get_latest_release(@client.GitHubClient, String, String) -> Release
 
 pub async fn list_branches(@client.GitHubClient, String, String) -> Array[Branch]
 
-pub async fn list_releases(@client.GitHubClient, String, String, per_page? : Int) -> Array[Release]
+pub async fn list_releases(@client.GitHubClient, String, String, per_page? : Int32) -> Array[Release]
 
-pub async fn list_tags(@client.GitHubClient, String, String, per_page? : Int) -> Array[Tag]
+pub async fn list_tags(@client.GitHubClient, String, String, per_page? : Int32) -> Array[Tag]
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Branch {
   name : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Branch
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct CompareFile {
   filename : String
   status : String
-  additions : Int
-  deletions : Int
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+  additions : Int32
+  deletions : Int32
+}
 pub impl Show for CompareFile
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Comparison {
   status : String
-  ahead_by : Int
-  behind_by : Int
-  total_commits : Int
+  ahead_by : Int32
+  behind_by : Int32
+  total_commits : Int32
   files : Array[CompareFile]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Comparison
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Content {
   name : String
   path : String
   sha : String
   content : String?
   encoding : String?
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Content
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Release {
   id : Double
   tag_name : String
@@ -66,9 +71,10 @@ pub struct Release {
   draft : Bool
   prerelease : Bool
   html_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Release
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Repository {
   id : Double
   name : String
@@ -76,14 +82,15 @@ pub struct Repository {
   default_branch : String
   html_url : String
   clone_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Repository
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Tag {
   name : String
   zipball_url : String
   tarball_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Tag
 
 // Type aliases

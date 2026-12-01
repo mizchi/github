@@ -1,12 +1,13 @@
 ///|
 /// A commit status.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Status {
   id : Double
   state : String
   target_url : String?
   description : String?
   context : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Status with fn output(self, logger) {
@@ -25,11 +26,12 @@ pub impl Show for Status with fn output(self, logger) {
 
 ///|
 /// Combined status for a ref.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct CombinedStatus {
   state : String
-  total_count : Int
+  total_count : Int32
   statuses : Array[Status]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for CombinedStatus with fn output(self, logger) {
@@ -61,7 +63,7 @@ pub async fn list(
   owner : String,
   repo : String,
   ref_ : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> Array[Status] {
   let pp = per_page.unwrap_or(30)
   let json = client.get_json(
@@ -82,22 +84,22 @@ pub async fn create(
   description? : String,
   context? : String,
 ) -> Status {
-  let obj : Map[String, Json] = { "state": state.to_json() }
+  let obj : Map[String, Json] = { "state": ToJson::to_json(state) }
   match target_url {
-    Some(u) => obj.set("target_url", u.to_json())
+    Some(u) => obj.set("target_url", ToJson::to_json(u))
     None => ()
   }
   match description {
-    Some(d) => obj.set("description", d.to_json())
+    Some(d) => obj.set("description", ToJson::to_json(d))
     None => ()
   }
   match context {
-    Some(c) => obj.set("context", c.to_json())
+    Some(c) => obj.set("context", ToJson::to_json(c))
     None => ()
   }
   let json = client.post_json(
     "/repos/\{owner}/\{repo}/statuses/\{sha}",
-    obj.to_json(),
+    ToJson::to_json(obj),
   )
   @json.from_json(json)
 }
