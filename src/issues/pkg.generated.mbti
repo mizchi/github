@@ -8,38 +8,40 @@ import {
 }
 
 // Values
-pub async fn add_labels(@client.GitHubClient, String, String, Int, Array[String]) -> Json
+pub async fn add_labels(@client.GitHubClient, String, String, Int32, Array[String]) -> @json.Json
 
 pub async fn create(@client.GitHubClient, String, String, String, body? : String) -> Issue
 
-pub async fn create_comment(@client.GitHubClient, String, String, Int, String) -> Comment
+pub async fn create_comment(@client.GitHubClient, String, String, Int32, String) -> Comment
 
-pub async fn get(@client.GitHubClient, String, String, Int) -> Issue
+pub async fn get(@client.GitHubClient, String, String, Int32) -> Issue
 
-pub async fn list(@client.GitHubClient, String, String, state? : String, per_page? : Int) -> Array[Issue]
+pub async fn list(@client.GitHubClient, String, String, state? : String, per_page? : Int32) -> Array[Issue]
 
-pub async fn list_comments(@client.GitHubClient, String, String, Int) -> Array[Comment]
+pub async fn list_comments(@client.GitHubClient, String, String, Int32) -> Array[Comment]
 
-pub async fn update(@client.GitHubClient, String, String, Int, title? : String, body? : String, state? : String) -> Issue
+pub async fn update(@client.GitHubClient, String, String, Int32, title? : String, body? : String, state? : String) -> Issue
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Comment {
   id : Double
   body : String
   html_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Comment
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Issue {
   id : Double
-  number : Int
+  number : Int32
   title : String
   body : String?
   state : String
   html_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Issue
 
 // Type aliases

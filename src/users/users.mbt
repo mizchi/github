@@ -1,5 +1,6 @@
 ///|
 /// Authenticated user or public user profile.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct User {
   id : Double
   login : String
@@ -7,7 +8,7 @@ pub struct User {
   email : String?
   avatar_url : String
   html_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for User with fn output(self, logger) {

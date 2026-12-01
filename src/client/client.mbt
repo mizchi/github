@@ -40,7 +40,7 @@ fn base_headers(token : String) -> Map[@http.CaseInsensitiveString, String] {
 /// Response with headers, for pagination/rate-limit inspection.
 pub struct ApiResponse {
   json : Json
-  status : Int
+  status : Int32
   headers : Map[String, String]
 }
 
@@ -95,7 +95,7 @@ pub async fn GitHubClient::get_response(
   let response = conn.get(path)
   self.check(conn, response)
   let json = conn.read_all().json()
-  let headers : Map[String, String] = Map::new()
+  let headers : Map[String, String] = Map([])
   for k, v in response.headers {
     headers.set(k.to_string(), v)
   }
@@ -177,7 +177,7 @@ pub async fn GitHubClient::patch_json(
 
 ///|
 /// DELETE → status code (204 = success)
-pub async fn GitHubClient::delete(self : GitHubClient, path : String) -> Int {
+pub async fn GitHubClient::delete(self : GitHubClient, path : String) -> Int32 {
   let conn = self.fresh_conn()
   conn.request(@http.Delete, path)
   let response = conn.end_request()
@@ -209,9 +209,10 @@ pub fn GitHubClient::close(self : GitHubClient) -> Unit {
 }
 
 ///|
+#derive(ToJson)
 pub suberror GitHubApiError {
-  GitHubApiError(Int, String)
-} derive(ToJson)
+  GitHubApiError(Int32, String)
+}
 
 ///|
 pub impl Show for GitHubApiError with fn output(self, logger) {
@@ -224,9 +225,10 @@ pub impl Show for GitHubApiError with fn output(self, logger) {
 }
 
 ///|
+#derive(ToJson)
 pub suberror RateLimitError {
-  RateLimitError(Int, String)
-} derive(ToJson)
+  RateLimitError(Int32, String)
+}
 
 ///|
 pub impl Show for RateLimitError with fn output(self, logger) {

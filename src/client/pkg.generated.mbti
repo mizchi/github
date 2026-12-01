@@ -3,26 +3,29 @@ package "mizchi/github/client"
 
 import {
   "moonbitlang/async/http",
+  "moonbitlang/core/json",
 }
 
 // Values
 pub fn parse_next_link(Map[String, String]) -> String?
 
 // Errors
+#derive(@json.ToJson)
 pub suberror GitHubApiError {
-  GitHubApiError(Int, String)
-} derive(ToJson)
+  GitHubApiError(Int32, String)
+}
 pub impl Show for GitHubApiError
 
+#derive(@json.ToJson)
 pub suberror RateLimitError {
-  RateLimitError(Int, String)
-} derive(ToJson)
+  RateLimitError(Int32, String)
+}
 pub impl Show for RateLimitError
 
 // Types and methods
 pub struct ApiResponse {
-  json : Json
-  status : Int
+  json : @json.Json
+  status : Int32
   headers : Map[String, String]
 }
 pub impl Show for ApiResponse
@@ -33,16 +36,16 @@ pub struct GitHubClient {
   mut conn : @http.Client?
 }
 pub fn GitHubClient::close(Self) -> Unit
-pub async fn GitHubClient::delete(Self, String) -> Int
-pub async fn GitHubClient::get_all_pages(Self, String, (Json) -> Array[Json], max_pages? : Int) -> Array[Json]
+pub async fn GitHubClient::delete(Self, String) -> Int32
+pub async fn GitHubClient::get_all_pages(Self, String, (@json.Json) -> Array[@json.Json], max_pages? : Int32) -> Array[@json.Json]
 pub async fn GitHubClient::get_binary(Self, String) -> Bytes
-pub async fn GitHubClient::get_json(Self, String) -> Json
+pub async fn GitHubClient::get_json(Self, String) -> @json.Json
 pub async fn GitHubClient::get_response(Self, String) -> ApiResponse
 pub fn GitHubClient::new(String, base_url? : String) -> Self
-pub async fn GitHubClient::patch_json(Self, String, Json) -> Json
-pub async fn GitHubClient::post_binary(Self, String, Bytes, String) -> Json
-pub async fn GitHubClient::post_json(Self, String, Json) -> Json
-pub async fn GitHubClient::put_json(Self, String, Json) -> Json
+pub async fn GitHubClient::patch_json(Self, String, @json.Json) -> @json.Json
+pub async fn GitHubClient::post_binary(Self, String, Bytes, String) -> @json.Json
+pub async fn GitHubClient::post_json(Self, String, @json.Json) -> @json.Json
+pub async fn GitHubClient::put_json(Self, String, @json.Json) -> @json.Json
 
 // Type aliases
 

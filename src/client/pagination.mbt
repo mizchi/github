@@ -40,7 +40,7 @@ pub async fn GitHubClient::get_all_pages(
   self : GitHubClient,
   initial_path : String,
   extract_items : (Json) -> Array[Json],
-  max_pages? : Int,
+  max_pages? : Int32,
 ) -> Array[Json] {
   let limit = max_pages.unwrap_or(10)
   let all : Array[Json] = []

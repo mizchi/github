@@ -1,10 +1,11 @@
 ///|
 /// A git reference (flattened from nested GitHub response).
+#derive(Debug, Eq)
 pub struct Ref {
   ref_ : String
   object_sha : String
   object_type : String
-} derive(Debug, Eq)
+}
 
 ///|
 pub impl Show for Ref with fn output(self, logger) {
@@ -44,14 +45,14 @@ pub impl @json.FromJson for Ref with fn from_json(json, path) {
 ///|
 pub impl ToJson for Ref with fn to_json(self) {
   let inner : Map[String, Json] = {
-    "sha": self.object_sha.to_json(),
-    "type": self.object_type.to_json(),
+    "sha": ToJson::to_json(self.object_sha),
+    "type": ToJson::to_json(self.object_type),
   }
   let obj : Map[String, Json] = {
-    "ref": self.ref_.to_json(),
-    "object": inner.to_json(),
+    "ref": ToJson::to_json(self.ref_),
+    "object": ToJson::to_json(inner),
   }
-  obj.to_json()
+  ToJson::to_json(obj)
 }
 
 ///|
@@ -75,8 +76,14 @@ pub async fn create_ref(
   ref_ : String,
   sha : String,
 ) -> Ref {
-  let obj : Map[String, Json] = { "ref": ref_.to_json(), "sha": sha.to_json() }
-  let json = client.post_json("/repos/\{owner}/\{repo}/git/refs", obj.to_json())
+  let obj : Map[String, Json] = {
+    "ref": ToJson::to_json(ref_),
+    "sha": ToJson::to_json(sha),
+  }
+  let json = client.post_json(
+    "/repos/\{owner}/\{repo}/git/refs",
+    ToJson::to_json(obj),
+  )
   @json.from_json(json)
 }
 
@@ -93,10 +100,11 @@ pub async fn delete_ref(
 
 ///|
 /// A git commit.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Commit {
   sha : String
   message : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Commit with fn output(self, logger) {
@@ -121,11 +129,12 @@ pub async fn get_commit(
 
 ///|
 /// A tree entry.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct TreeEntry {
   path : String
   mode : String
   sha : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for TreeEntry with fn output(self, logger) {
@@ -140,10 +149,11 @@ pub impl Show for TreeEntry with fn output(self, logger) {
 
 ///|
 /// Tree response.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Tree {
   sha : String
   tree : Array[TreeEntry]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Tree with fn output(self, logger) {

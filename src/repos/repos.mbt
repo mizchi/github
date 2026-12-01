@@ -1,5 +1,6 @@
 ///|
 /// Repository information.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Repository {
   id : Double
   name : String
@@ -7,7 +8,7 @@ pub struct Repository {
   default_branch : String
   html_url : String
   clone_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Repository with fn output(self, logger) {
@@ -39,13 +40,14 @@ pub async fn get(
 
 ///|
 /// File content from a repository.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Content {
   name : String
   path : String
   sha : String
   content : String?
   encoding : String?
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Content with fn output(self, logger) {
@@ -82,9 +84,10 @@ pub async fn get_content(
 
 ///|
 /// Branch information.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Branch {
   name : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Branch with fn output(self, logger) {
@@ -95,11 +98,12 @@ pub impl Show for Branch with fn output(self, logger) {
 
 ///|
 /// A git tag.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Tag {
   name : String
   zipball_url : String
   tarball_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Tag with fn output(self, logger) {
@@ -118,7 +122,7 @@ pub async fn list_tags(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> Array[Tag] {
   let pp = per_page.unwrap_or(30)
   let json = client.get_json("/repos/\{owner}/\{repo}/tags?per_page=\{pp}")
@@ -127,6 +131,7 @@ pub async fn list_tags(
 
 ///|
 /// A release.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Release {
   id : Double
   tag_name : String
@@ -135,7 +140,7 @@ pub struct Release {
   draft : Bool
   prerelease : Bool
   html_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Release with fn output(self, logger) {
@@ -162,7 +167,7 @@ pub async fn list_releases(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> Array[Release] {
   let pp = per_page.unwrap_or(30)
   let json = client.get_json("/repos/\{owner}/\{repo}/releases?per_page=\{pp}")
@@ -192,35 +197,39 @@ pub async fn create_release(
   draft? : Bool,
   prerelease? : Bool,
 ) -> Release {
-  let obj : Map[String, Json] = { "tag_name": tag_name.to_json() }
+  let obj : Map[String, Json] = { "tag_name": ToJson::to_json(tag_name) }
   match name {
-    Some(n) => obj.set("name", n.to_json())
+    Some(n) => obj.set("name", ToJson::to_json(n))
     None => ()
   }
   match body {
-    Some(b) => obj.set("body", b.to_json())
+    Some(b) => obj.set("body", ToJson::to_json(b))
     None => ()
   }
   match draft {
-    Some(d) => obj.set("draft", d.to_json())
+    Some(d) => obj.set("draft", ToJson::to_json(d))
     None => ()
   }
   match prerelease {
-    Some(p) => obj.set("prerelease", p.to_json())
+    Some(p) => obj.set("prerelease", ToJson::to_json(p))
     None => ()
   }
-  let json = client.post_json("/repos/\{owner}/\{repo}/releases", obj.to_json())
+  let json = client.post_json(
+    "/repos/\{owner}/\{repo}/releases",
+    ToJson::to_json(obj),
+  )
   @json.from_json(json)
 }
 
 ///|
 /// A file changed in a comparison.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct CompareFile {
   filename : String
   status : String
-  additions : Int
-  deletions : Int
-} derive(Debug, Eq, FromJson, ToJson)
+  additions : Int32
+  deletions : Int32
+}
 
 ///|
 pub impl Show for CompareFile with fn output(self, logger) {
@@ -237,13 +246,14 @@ pub impl Show for CompareFile with fn output(self, logger) {
 
 ///|
 /// Comparison between two refs.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Comparison {
   status : String
-  ahead_by : Int
-  behind_by : Int
-  total_commits : Int
+  ahead_by : Int32
+  behind_by : Int32
+  total_commits : Int32
   files : Array[CompareFile]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Comparison with fn output(self, logger) {

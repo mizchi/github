@@ -1,13 +1,14 @@
 ///|
 /// An issue.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Issue {
   id : Double
-  number : Int
+  number : Int32
   title : String
   body : String?
   state : String
   html_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Issue with fn output(self, logger) {
@@ -33,7 +34,7 @@ pub async fn list(
   owner : String,
   repo : String,
   state? : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> Array[Issue] {
   let s = state.unwrap_or("open")
   let pp = per_page.unwrap_or(30)
@@ -49,7 +50,7 @@ pub async fn get(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
 ) -> Issue {
   let json = client.get_json("/repos/\{owner}/\{repo}/issues/\{number}")
   @json.from_json(json)
@@ -64,12 +65,15 @@ pub async fn create(
   title : String,
   body? : String,
 ) -> Issue {
-  let obj : Map[String, Json] = { "title": title.to_json() }
+  let obj : Map[String, Json] = { "title": ToJson::to_json(title) }
   match body {
-    Some(b) => obj.set("body", b.to_json())
+    Some(b) => obj.set("body", ToJson::to_json(b))
     None => ()
   }
-  let json = client.post_json("/repos/\{owner}/\{repo}/issues", obj.to_json())
+  let json = client.post_json(
+    "/repos/\{owner}/\{repo}/issues",
+    ToJson::to_json(obj),
+  )
   @json.from_json(json)
 }
 
@@ -79,27 +83,27 @@ pub async fn update(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
   title? : String,
   body? : String,
   state? : String,
 ) -> Issue {
   let obj : Map[String, Json] = Map([])
   match title {
-    Some(t) => obj.set("title", t.to_json())
+    Some(t) => obj.set("title", ToJson::to_json(t))
     None => ()
   }
   match body {
-    Some(b) => obj.set("body", b.to_json())
+    Some(b) => obj.set("body", ToJson::to_json(b))
     None => ()
   }
   match state {
-    Some(s) => obj.set("state", s.to_json())
+    Some(s) => obj.set("state", ToJson::to_json(s))
     None => ()
   }
   let json = client.patch_json(
     "/repos/\{owner}/\{repo}/issues/\{number}",
-    obj.to_json(),
+    ToJson::to_json(obj),
   )
   @json.from_json(json)
 }
@@ -110,23 +114,24 @@ pub async fn add_labels(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
   labels : Array[String],
 ) -> Json {
-  let obj : Map[String, Json] = { "labels": labels.to_json() }
+  let obj : Map[String, Json] = { "labels": ToJson::to_json(labels) }
   client.post_json(
     "/repos/\{owner}/\{repo}/issues/\{number}/labels",
-    obj.to_json(),
+    ToJson::to_json(obj),
   )
 }
 
 ///|
 /// Issue comment.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Comment {
   id : Double
   body : String
   html_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Comment with fn output(self, logger) {
@@ -145,7 +150,7 @@ pub async fn list_comments(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
 ) -> Array[Comment] {
   let json = client.get_json(
     "/repos/\{owner}/\{repo}/issues/\{number}/comments",
@@ -159,13 +164,13 @@ pub async fn create_comment(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
   body : String,
 ) -> Comment {
-  let obj : Map[String, Json] = { "body": body.to_json() }
+  let obj : Map[String, Json] = { "body": ToJson::to_json(body) }
   let json = client.post_json(
     "/repos/\{owner}/\{repo}/issues/\{number}/comments",
-    obj.to_json(),
+    ToJson::to_json(obj),
   )
   @json.from_json(json)
 }

@@ -1,7 +1,7 @@
 ///|
 /// Percent-encode a query string for URL use.
 fn url_encode(s : String) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder::StringBuilder()
   for c in s {
     if c == ' ' {
       buf.write_string("+")
@@ -39,12 +39,13 @@ fn url_encode(s : String) -> String {
 
 ///|
 /// A search result item for issues/PRs.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct IssueSearchItem {
-  number : Int
+  number : Int32
   title : String
   state : String
   html_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for IssueSearchItem with fn output(self, logger) {
@@ -61,11 +62,12 @@ pub impl Show for IssueSearchItem with fn output(self, logger) {
 
 ///|
 /// Response from searching issues/PRs.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct IssueSearchResponse {
-  total_count : Int
+  total_count : Int32
   incomplete_results : Bool
   items : Array[IssueSearchItem]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for IssueSearchResponse with fn output(self, logger) {
@@ -86,7 +88,7 @@ pub async fn issues(
   q : String,
   sort? : String,
   order? : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> IssueSearchResponse {
   let pp = per_page.unwrap_or(30)
   let encoded = url_encode(q)
@@ -105,11 +107,12 @@ pub async fn issues(
 
 ///|
 /// A search result item for repositories.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct RepoSearchItem {
   full_name : String
   html_url : String
-  stargazers_count : Int
-} derive(Debug, Eq, FromJson, ToJson)
+  stargazers_count : Int32
+}
 
 ///|
 pub impl Show for RepoSearchItem with fn output(self, logger) {
@@ -124,11 +127,12 @@ pub impl Show for RepoSearchItem with fn output(self, logger) {
 
 ///|
 /// Response from searching repositories.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct RepoSearchResponse {
-  total_count : Int
+  total_count : Int32
   incomplete_results : Bool
   items : Array[RepoSearchItem]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for RepoSearchResponse with fn output(self, logger) {
@@ -148,7 +152,7 @@ pub async fn repos(
   q : String,
   sort? : String,
   order? : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> RepoSearchResponse {
   let pp = per_page.unwrap_or(30)
   let encoded = url_encode(q)
@@ -167,11 +171,12 @@ pub async fn repos(
 
 ///|
 /// A search result item for code.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct CodeSearchItem {
   name : String
   path : String
   html_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for CodeSearchItem with fn output(self, logger) {
@@ -186,11 +191,12 @@ pub impl Show for CodeSearchItem with fn output(self, logger) {
 
 ///|
 /// Response from searching code.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct CodeSearchResponse {
-  total_count : Int
+  total_count : Int32
   incomplete_results : Bool
   items : Array[CodeSearchItem]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for CodeSearchResponse with fn output(self, logger) {
@@ -210,7 +216,7 @@ pub async fn code(
   q : String,
   sort? : String,
   order? : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> CodeSearchResponse {
   let pp = per_page.unwrap_or(30)
   let encoded = url_encode(q)

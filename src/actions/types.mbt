@@ -1,5 +1,6 @@
 ///|
 /// A workflow run from GitHub Actions.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct WorkflowRun {
   id : Double
   head_branch : String
@@ -9,7 +10,7 @@ pub struct WorkflowRun {
   created_at : String
   run_started_at : String
   updated_at : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for WorkflowRun with fn output(self, logger) {
@@ -34,10 +35,11 @@ pub impl Show for WorkflowRun with fn output(self, logger) {
 
 ///|
 /// Response from listing workflow runs.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct ListWorkflowRunsResponse {
-  total_count : Int
+  total_count : Int32
   workflow_runs : Array[WorkflowRun]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for ListWorkflowRunsResponse with fn output(self, logger) {
@@ -50,11 +52,12 @@ pub impl Show for ListWorkflowRunsResponse with fn output(self, logger) {
 
 ///|
 /// An artifact from a workflow run.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Artifact {
   id : Double
   name : String
   expired : Bool
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Artifact with fn output(self, logger) {
@@ -69,10 +72,11 @@ pub impl Show for Artifact with fn output(self, logger) {
 
 ///|
 /// Response from listing artifacts.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct ListArtifactsResponse {
-  total_count : Int
+  total_count : Int32
   artifacts : Array[Artifact]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for ListArtifactsResponse with fn output(self, logger) {

@@ -12,30 +12,34 @@ pub async fn download_artifact(@client.GitHubClient, String, String, Double) -> 
 
 pub async fn list_artifacts(@client.GitHubClient, String, String, Double) -> ListArtifactsResponse
 
-pub async fn list_workflow_runs(@client.GitHubClient, String, String, branch? : String, created? : String, per_page? : Int) -> ListWorkflowRunsResponse
+pub async fn list_workflow_runs(@client.GitHubClient, String, String, branch? : String, created? : String, per_page? : Int32) -> ListWorkflowRunsResponse
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct Artifact {
   id : Double
   name : String
   expired : Bool
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for Artifact
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ListArtifactsResponse {
-  total_count : Int
+  total_count : Int32
   artifacts : Array[Artifact]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for ListArtifactsResponse
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct ListWorkflowRunsResponse {
-  total_count : Int
+  total_count : Int32
   workflow_runs : Array[WorkflowRun]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for ListWorkflowRunsResponse
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct WorkflowRun {
   id : Double
   head_branch : String
@@ -45,7 +49,7 @@ pub struct WorkflowRun {
   created_at : String
   run_started_at : String
   updated_at : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for WorkflowRun
 
 // Type aliases

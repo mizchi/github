@@ -1,8 +1,9 @@
 ///|
 /// A pull request.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct PullRequest {
   id : Double
-  number : Int
+  number : Int32
   title : String
   body : String?
   state : String
@@ -10,7 +11,7 @@ pub struct PullRequest {
   head_ref : String?
   base_ref : String?
   mergeable : Bool?
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for PullRequest with fn output(self, logger) {
@@ -42,7 +43,7 @@ pub async fn list(
   owner : String,
   repo : String,
   state? : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> Array[PullRequest] {
   let s = state.unwrap_or("open")
   let pp = per_page.unwrap_or(30)
@@ -58,7 +59,7 @@ pub async fn get(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
 ) -> PullRequest {
   let json = client.get_json("/repos/\{owner}/\{repo}/pulls/\{number}")
   @json.from_json(json)
@@ -76,15 +77,18 @@ pub async fn create(
   body? : String,
 ) -> PullRequest {
   let obj : Map[String, Json] = {
-    "title": title.to_json(),
-    "head": head.to_json(),
-    "base": base.to_json(),
+    "title": ToJson::to_json(title),
+    "head": ToJson::to_json(head),
+    "base": ToJson::to_json(base),
   }
   match body {
-    Some(b) => obj.set("body", b.to_json())
+    Some(b) => obj.set("body", ToJson::to_json(b))
     None => ()
   }
-  let json = client.post_json("/repos/\{owner}/\{repo}/pulls", obj.to_json())
+  let json = client.post_json(
+    "/repos/\{owner}/\{repo}/pulls",
+    ToJson::to_json(obj),
+  )
   @json.from_json(json)
 }
 
@@ -94,7 +98,7 @@ pub async fn update(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
   title? : String,
   body? : String,
   state? : String,
@@ -102,35 +106,36 @@ pub async fn update(
 ) -> PullRequest {
   let obj : Map[String, Json] = Map([])
   match title {
-    Some(t) => obj.set("title", t.to_json())
+    Some(t) => obj.set("title", ToJson::to_json(t))
     None => ()
   }
   match body {
-    Some(b) => obj.set("body", b.to_json())
+    Some(b) => obj.set("body", ToJson::to_json(b))
     None => ()
   }
   match state {
-    Some(s) => obj.set("state", s.to_json())
+    Some(s) => obj.set("state", ToJson::to_json(s))
     None => ()
   }
   match base {
-    Some(b) => obj.set("base", b.to_json())
+    Some(b) => obj.set("base", ToJson::to_json(b))
     None => ()
   }
   let json = client.patch_json(
     "/repos/\{owner}/\{repo}/pulls/\{number}",
-    obj.to_json(),
+    ToJson::to_json(obj),
   )
   @json.from_json(json)
 }
 
 ///|
 /// A review on a pull request.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct Review {
   id : Double
   state : String
   body : String?
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for Review with fn output(self, logger) {
@@ -149,7 +154,7 @@ pub async fn list_reviews(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
 ) -> Array[Review] {
   let json = client.get_json("/repos/\{owner}/\{repo}/pulls/\{number}/reviews")
   @json.from_json(json)
@@ -161,24 +166,25 @@ pub async fn request_reviewers(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
   reviewers : Array[String],
 ) -> Json {
-  let obj : Map[String, Json] = { "reviewers": reviewers.to_json() }
+  let obj : Map[String, Json] = { "reviewers": ToJson::to_json(reviewers) }
   client.post_json(
     "/repos/\{owner}/\{repo}/pulls/\{number}/requested_reviewers",
-    obj.to_json(),
+    ToJson::to_json(obj),
   )
 }
 
 ///|
 /// File changed in a pull request.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct PullFile {
   filename : String
   status : String
-  additions : Int
-  deletions : Int
-} derive(Debug, Eq, FromJson, ToJson)
+  additions : Int32
+  deletions : Int32
+}
 
 ///|
 pub impl Show for PullFile with fn output(self, logger) {
@@ -199,7 +205,7 @@ pub async fn list_files(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
 ) -> Array[PullFile] {
   let json = client.get_json("/repos/\{owner}/\{repo}/pulls/\{number}/files")
   @json.from_json(json)
@@ -211,16 +217,16 @@ pub async fn merge(
   client : @client.GitHubClient,
   owner : String,
   repo : String,
-  number : Int,
+  number : Int32,
   merge_method? : String,
 ) -> Json {
   let obj : Map[String, Json] = Map([])
   match merge_method {
-    Some(m) => obj.set("merge_method", m.to_json())
+    Some(m) => obj.set("merge_method", ToJson::to_json(m))
     None => ()
   }
   client.put_json(
     "/repos/\{owner}/\{repo}/pulls/\{number}/merge",
-    obj.to_json(),
+    ToJson::to_json(obj),
   )
 }

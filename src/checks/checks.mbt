@@ -1,12 +1,13 @@
 ///|
 /// A check run.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct CheckRun {
   id : Double
   name : String
   status : String
   conclusion : String?
   html_url : String
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for CheckRun with fn output(self, logger) {
@@ -25,10 +26,11 @@ pub impl Show for CheckRun with fn output(self, logger) {
 
 ///|
 /// Response from listing check runs.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct ListCheckRunsResponse {
-  total_count : Int
+  total_count : Int32
   check_runs : Array[CheckRun]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for ListCheckRunsResponse with fn output(self, logger) {
@@ -46,7 +48,7 @@ pub async fn list_for_ref(
   owner : String,
   repo : String,
   ref_ : String,
-  per_page? : Int,
+  per_page? : Int32,
 ) -> ListCheckRunsResponse {
   let pp = per_page.unwrap_or(30)
   let json = client.get_json(
@@ -70,11 +72,12 @@ pub async fn get(
 
 ///|
 /// A check suite.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct CheckSuite {
   id : Double
   status : String
   conclusion : String?
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for CheckSuite with fn output(self, logger) {
@@ -89,10 +92,11 @@ pub impl Show for CheckSuite with fn output(self, logger) {
 
 ///|
 /// Response from listing check suites.
+#derive(Debug, Eq, FromJson, ToJson)
 pub struct ListCheckSuitesResponse {
-  total_count : Int
+  total_count : Int32
   check_suites : Array[CheckSuite]
-} derive(Debug, Eq, FromJson, ToJson)
+}
 
 ///|
 pub impl Show for ListCheckSuitesResponse with fn output(self, logger) {

@@ -15,6 +15,7 @@ pub async fn get_authenticated(@client.GitHubClient) -> User
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub struct User {
   id : Double
   login : String
@@ -22,7 +23,7 @@ pub struct User {
   email : String?
   avatar_url : String
   html_url : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 pub impl Show for User
 
 // Type aliases
